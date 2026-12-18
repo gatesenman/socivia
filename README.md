@@ -217,3 +217,69 @@ docs/                   架构、记忆格式说明和兼容清单
 data/catalog.json       产品目录和适配描述（兼容清单由它生成）；你自己加的放数据文件夹的 catalog.d/
 CHANGELOG.md            每一版做了什么
 ```
+
+## 本机端到端运行记录（2026-12-19）
+
+这一节记录在一台 Linux 电脑上实际安装、启动和试用 Socivia 0.12 的结果。截图都在 `docs/screenshots/`。
+
+### 环境
+
+- Linux（Debian 13），Node.js v24.24.0，npm 11.21.2。
+- 编译工具：`gcc`、`g++`、`make`（`build-essential`）。上一次安装因为缺少 `make` 失败，这次先装好了 `build-essential`。这次 `better-sqlite3-multiple-ciphers` 实际用的是自带的 Linux 预编译文件，没有重新编译。
+- 截图用的是 Google Chrome 加项目自带的 `playwright-core`。
+
+### 实际跑通的命令
+
+```bash
+sudo apt-get install -y build-essential   # 只在缺少 make / g++ 时需要
+npm install                              # 装了 147 个包，0 个漏洞
+npm run build                            # tsc 编译通过
+npm start                                # 打开桌面窗口（Electron），服务在 http://127.0.0.1:4317
+```
+
+- 第一次 `npm start` 时，Electron 自动下载了桌面程序，然后打开了 Socivia 窗口。日志里有几行 D-Bus 的报错（这台电脑没有系统 D-Bus），不影响使用。
+- 浏览器方式也可以：`node dist/node/main.js --port 4318`（或 `npm run web`）。启动后终端会显示一行 `Open: http://127.0.0.1:4318/?t=…`。要打开这一行里的完整链接：链接里带着一次性的会话口令，直接访问 `http://127.0.0.1:4317/` 会看到“Not connected / 请从应用自己的窗口，或启动时显示的链接打开”。
+- 服务只监听 `127.0.0.1`。
+- 数据文件夹：桌面版在 `~/.local/share/homenode`；浏览器版这次用 `HOMENODE_HOME` 指到了单独的文件夹，方便从空数据开始走首次引导。
+
+### 端到端检查了什么
+
+在浏览器模式（中文界面）里：
+
+- 首次引导四步：选中文 → 跳过填 API key（用演示伙伴）→ 写下一条记忆“我每周三下午不安排会议”（显示“已保存 1 条”）→ 开始使用。通过。
+- 演示伙伴对话：发送“请记住：我喜欢在早上写作。周三下午可以开会吗？”，演示伙伴回答，并显示“这次给它看了 1 条记忆”，同时提议记住“我喜欢在早上写作”。点“同意”后记忆从 1 条变成 2 条，显示“已保存到记忆库”。通过。
+- 记忆：列出 2 条；搜索“周三”只剩对应的 1 条。通过。
+- 今日汇总：点“现在运行”，运行完成，显示读了 0 封邮件、0 个日程、0 条转发（没有接邮箱和日历）。通过。
+- 记忆提议、收件箱、通行证、接入（目录显示 149 个产品，128 个能接入，21 个暂时接不了）、价值账本、操作记录、设置：都能打开，没有页面报错。
+- 没有填写任何真实的 key、密码或令牌。
+
+自动测试：
+
+- `npm test`：25 个测试文件、97 项全部通过。
+- `npm run test:ui`（桌面窗口测试）：先跑时因为已经开着一个 Socivia 桌面窗口，Electron 的单实例锁让测试窗口直接退出；关掉那个窗口后重跑，各项功能检查都通过，只有最后一项“no script errors on any page”失败，原因是控制台里有一条 400（Bad Request）的资源加载记录。测试脚本在“空位没填完不能保存”那一步之后，会把控制台里的 400 当作预期的拒绝删掉（`tests/ui/run-ui-test.mjs` 第 328 行附近），这次没有删掉，可能是那条 400 出现得比清理晚。看起来是测试本身的时序问题，不是页面功能出错，但没有进一步确认。
+
+### 截图
+
+| 截图 | 说明 |
+|---|---|
+| ![桌面窗口首次引导](docs/screenshots/desktop-electron.png) | `npm start` 打开的桌面窗口（首次引导，英文） |
+| ![首次引导](docs/screenshots/01-onboarding-welcome.png) | 首次引导第 1 步，切换到中文 |
+| ![引导：伙伴](docs/screenshots/02-onboarding-partner.png) | 第 2 步，可以跳过，先用演示伙伴 |
+| ![引导：记忆](docs/screenshots/03-onboarding-memories.png) | 第 3 步，保存第一条记忆 |
+| ![引导：完成](docs/screenshots/04-onboarding-done.png) | 第 4 步，可以开始了 |
+| ![对话](docs/screenshots/06-chat-demo.png) | 和演示伙伴对话，它提议记住一件事 |
+| ![同意提议](docs/screenshots/07-chat-proposal-approved.png) | 点“同意”后已保存到记忆库 |
+| ![今日汇总](docs/screenshots/08-today.png) | 今日汇总，运行了一次 |
+| ![记忆](docs/screenshots/09-memories.png) | 记忆页，2 条记忆 |
+| ![记忆搜索](docs/screenshots/09b-memories-search.png) | 搜索“周三” |
+| ![记忆提议](docs/screenshots/10-proposals.png) | 记忆提议 |
+| ![收件箱](docs/screenshots/11-inbox.png) | 收件箱 |
+| ![通行证](docs/screenshots/12-passes.png) | 通行证 |
+| ![接入](docs/screenshots/13-connect.png) | 接入，产品目录 |
+| ![价值账本](docs/screenshots/14-ledger.png) | 价值账本 |
+| ![操作记录](docs/screenshots/15-audit.png) | 操作记录 |
+| ![设置](docs/screenshots/16-settings.png) | 设置（没有填任何 key） |
+
+### 还没验证的
+
+- 真实模型（Claude、GPT、Gemini、Ollama）、邮箱、日历、Telegram 和目录里的真实产品，因为这次没有填任何账号。

@@ -1,0 +1,4163 @@
+{
+ "source": "rankagents.app/explore",
+ "read_on": "2026-12-16",
+ "count": 149,
+ "items": [
+  {
+   "id": "abacusai-bot",
+   "name": "AbacusAI Bot",
+   "what": {
+    "en": "Free open-source desktop app from Abacus.AI for persistent named assistants with tools, service connections and routines.",
+    "zh": "Abacus.AI 的免费开源桌面应用，用于运行带工具、服务连接和例行任务的持久命名助手。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "desktop",
+    "telegram",
+    "whatsapp",
+    "discord"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "agent-zero",
+   "name": "Agent Zero",
+   "what": {
+    "en": "Free open-source general AI agent that runs in Docker on a machine you control, with a web UI and desktop launcher.",
+    "zh": "免费开源的通用 AI 智能体，在你掌控的机器上通过 Docker 运行，带 Web 界面和桌面启动器。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "telegram",
+    "whatsapp",
+    "email"
+   ],
+   "routes": {
+    "memory": "direct",
+    "a2a": true,
+    "source": "http",
+    "email": true
+   },
+   "recipes": [
+    {
+     "route": "a2a",
+     "config": {
+      "url": "{HOST}/a2a/t-{TOKEN}",
+      "header": ""
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "HOST",
+       "label": {
+        "en": "Address of your Agent Zero",
+        "zh": "你的 Agent Zero 的地址"
+       },
+       "placeholder": "http://127.0.0.1:50001",
+       "hint": {
+        "en": "Starts with http://127.0.0.1:port on this computer, or https:// elsewhere. No slash at the end.",
+        "zh": "本机是 http://127.0.0.1:端口，别处要 https://，结尾不要带斜杠。"
+       }
+      },
+      {
+       "key": "TOKEN",
+       "label": {
+        "en": "Its API token",
+        "zh": "它的 API 令牌"
+       },
+       "hint": {
+        "en": "Shown under Settings, MCP/A2A, \"connection example\". It changes when you change your Agent Zero login.",
+        "zh": "在设置 → MCP/A2A → connection example 里能看到。改了 Agent Zero 的登录名或密码它就会变。"
+       }
+      }
+     ],
+     "setup": {
+      "en": "Switch on \"Enable A2A server\" under Settings, MCP/A2A first. The token is part of the address, so no key is needed.",
+      "zh": "先在设置 → MCP/A2A 里打开 Enable A2A server。令牌已经在地址里，不用再填 key。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "agentes-chat",
+   "name": "agentes.chat",
+   "what": {
+    "en": "Shared workplace for people and AI agents with channels, tasks, knowledge and recurring work, available hosted or self-hosted.",
+    "zh": "人与 AI 智能体共用的工作空间，含频道、任务、知识库和周期性工作，可托管或自托管。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "AGPL-3.0-only (setup CLI is MIT)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "agenticos",
+   "name": "AgenticOS",
+   "what": {
+    "en": "Open-source self-hosted platform for companies to create and govern shared agents across projects, documents and channels.",
+    "zh": "开源自托管平台，供企业跨项目、文档和频道创建并管理共享智能体。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "voice",
+    "telegram",
+    "slack",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "source": "http",
+    "http": true,
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "http",
+     "config": {
+      "url": "{HOST}/api/v1/agents/{AGENT_ID}/run",
+      "bodyTemplate": "{\"prompt\": \"{prompt}\"}",
+      "replyPath": "output"
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "HOST",
+       "label": {
+        "en": "Address of your own installation",
+        "zh": "你自己那套的地址"
+       },
+       "placeholder": "https://my-host.example",
+       "hint": {
+        "en": "Starts with https:// (or http://127.0.0.1:port on this computer). No slash at the end.",
+        "zh": "以 https:// 开头（本机可以是 http://127.0.0.1:端口），结尾不要带斜杠。"
+       }
+      },
+      {
+       "key": "AGENT_ID",
+       "label": {
+        "en": "Id of the agent",
+        "zh": "智能体的编号"
+       }
+      }
+     ],
+     "key": {
+      "en": "An organization API key.",
+      "zh": "组织的 API key。"
+     }
+    },
+    {
+     "route": "source",
+     "config": {
+      "url": "{HOST}/mcp",
+      "oauth": true
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "HOST",
+       "label": {
+        "en": "Address of your own installation",
+        "zh": "你自己那套的地址"
+       },
+       "placeholder": "https://my-host.example",
+       "hint": {
+        "en": "Starts with https:// (or http://127.0.0.1:port on this computer). No slash at the end.",
+        "zh": "以 https:// 开头（本机可以是 http://127.0.0.1:端口），结尾不要带斜杠。"
+       }
+      }
+     ],
+     "setup": {
+      "en": "The console shows the exact address under Settings, MCP clients. Sign in on its website, or paste an organization API key instead.",
+      "zh": "控制台的设置 → MCP clients 里有准确的地址。在它的网站上登录，或者改成粘贴组织 API key。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aionui",
+   "name": "AionUi",
+   "what": {
+    "en": "Free open-source desktop app (also WebUI/headless) that runs its own agent or drives Claude Code, Codex and 20+ CLI agents.",
+    "zh": "免费开源桌面应用（另有 WebUI 和无头模式），可运行自带智能体或驱动 Claude Code、Codex 等 20 多个 CLI 智能体。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "telegram",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "maybe"
+   }
+  },
+  {
+   "id": "alfi-text-ai",
+   "name": "Alfi · Text.ai",
+   "what": {
+    "en": "Closed group-chat assistant from Text.ai for shared plans and light group tasks, used in its mobile app or via messaging apps.",
+    "zh": "Text.ai 的闭源群聊助手，用于共同计划和轻量群组任务，可在其手机应用或聊天软件中使用。"
+   },
+   "kind": "mobile-app",
+   "status": "ended",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "mobile",
+    "telegram",
+    "whatsapp",
+    "imessage",
+    "sms"
+   ],
+   "routes": {},
+   "why_none": "ended"
+  },
+  {
+   "id": "anymodelbot",
+   "name": "AnyModelBot",
+   "what": {
+    "en": "MIT-licensed local-first personal AI bot team for Windows, macOS, Linux and Docker by Modelflare.",
+    "zh": "Modelflare 出品、采用 MIT 许可的本地优先个人 AI 机器人团队，支持 Windows、macOS、Linux 和 Docker。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "telegram",
+    "slack",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "appubot",
+   "name": "AppuBot",
+   "what": {
+    "en": "Free closed-source desktop app that puts agents such as Claude Code and Codex to work on your files and apps, with mobile companions and optional cloud.",
+    "zh": "免费闭源桌面应用，让 Claude Code、Codex 等智能体处理你的文件和应用，配有手机伴侣应用和可选云端。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "closed (public distribution repo is Apache-2.0)",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "telegram"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "acp": "yes"
+   }
+  },
+  {
+   "id": "beans",
+   "name": "Beans",
+   "what": {
+    "en": "Free app for running a small team of persistent named AI bots on computers you own, with a phone companion.",
+    "zh": "免费应用，在你自己的电脑上运行一小队持久的命名 AI 机器人，并配有手机伴侣应用。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT on main (release 1.0.14 is GPL-3.0-only)",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "bloks",
+   "name": "Bloks",
+   "what": {
+    "en": "Source-available desktop workspace for persistent agents with rooms, plus an optional headless server and cloud.",
+    "zh": "源码可见的桌面工作空间，供持久智能体使用并设有房间，另有可选的无头服务器和云端。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "FSL-1.1-MIT (source-available, converts to MIT after two years)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "email",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "maybe",
+    "source": "http",
+    "command": true,
+    "webhook": true,
+    "email": true
+   },
+   "recipes": [
+    {
+     "route": "command",
+     "config": {
+      "argv": [
+       "bloks-server",
+       "run",
+       "{AGENT}",
+       "{prompt}"
+      ]
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "AGENT",
+       "label": {
+        "en": "Name of the agent",
+        "zh": "智能体的名字"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boba",
+   "name": "Boba",
+   "what": {
+    "en": "Closed hosted personal AI assistant from humans& ai that you text or use in a browser chat.",
+    "zh": "humans& ai 的闭源托管个人 AI 助手，可通过短信或浏览器聊天使用。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "imessage",
+    "sms"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "bots-ararahq",
+   "name": "Bots · AraraHQ",
+   "what": {
+    "en": "Hosted assistant that runs website tasks on a cloud computer and asks for approval over WhatsApp.",
+    "zh": "托管助手，在云端电脑上执行网站任务，并通过 WhatsApp 请求批准。"
+   },
+   "kind": "cloud-service",
+   "status": "waitlist",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "whatsapp"
+   ],
+   "routes": {
+    "email": true
+   },
+   "recipes": [
+    {
+     "route": "email",
+     "config": {},
+     "basis": "docs",
+     "setup": {
+      "en": "Each bot has its own email address. The product is invite-only for now, so this works once you have an account.",
+      "zh": "每个机器人有自己的邮箱地址。这个产品现在还要邀请才能用，有了账号这条路才走得通。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brea",
+   "name": "Brea",
+   "what": {
+    "en": "Hosted closed assistant reached by iMessage, with a web dashboard and many built-in app connections.",
+    "zh": "闭源托管助手，通过 iMessage 使用，配有 Web 控制台和许多内置应用连接。"
+   },
+   "kind": "messaging-only",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "imessage"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "brigade",
+   "name": "Brigade",
+   "what": {
+    "en": "Open-source workspace of AI teammates that each run the official Claude Code or Codex CLI on your own sign-in.",
+    "zh": "开源的 AI 队友工作空间，每个队友用你自己的登录运行官方 Claude Code 或 Codex CLI。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "email"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true,
+    "email": true
+   }
+  },
+  {
+   "id": "caddy",
+   "name": "Caddy",
+   "what": {
+    "en": "Closed hosted personal AI assistant you text (not the Caddy web server), with an optional iPhone app.",
+    "zh": "闭源托管个人 AI 助手，通过短信使用（并非 Caddy Web 服务器），另有可选的 iPhone 应用。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "mobile",
+    "whatsapp",
+    "imessage",
+    "sms",
+    "other"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "capy-ai",
+   "name": "Capy AI",
+   "what": {
+    "en": "Proprietary hosted service running AI coding agents on cloud VMs or your own computers, led by long-lived Captains.",
+    "zh": "专有托管服务，在云端虚拟机或你自己的电脑上运行 AI 编程智能体，由长期存在的 Captains 带领。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "slack",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "http": true,
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "http",
+     "config": {
+      "url": "https://api.capy.ai/api/v1/threads",
+      "bodyTemplate": "{\"requestId\": \"{uuid}\", \"message\": \"{prompt}\"}",
+      "idPath": "id",
+      "statusUrl": "/api/v1/threads/{id}",
+      "statusPath": "status",
+      "doneValues": "idle",
+      "failedValues": "failed",
+      "replyUrl": "/api/v1/threads/{id}/messages",
+      "replyPath": "items[source=assistant].last.text"
+     },
+     "basis": "docs",
+     "key": {
+      "en": "An organization API key (older personal tokens no longer work).",
+      "zh": "组织的 API key（旧的个人令牌已经不能用）。"
+     },
+     "gaps": {
+      "en": "Every message starts a new thread. To work inside a project, add \"projectId\" to the request body.",
+      "zh": "每条消息都会新开一个 thread。要在某个项目里干活，在请求正文里加上 projectId。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "claude-duet",
+   "name": "Claude Duet",
+   "what": {
+    "en": "Separate Anthropic app for ongoing work that runs tasks on an Anthropic-hosted cloud computer.",
+    "zh": "Anthropic 的独立应用，用于持续性工作，在 Anthropic 托管的云端电脑上运行任务。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "mobile",
+    "voice"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "clawboo",
+   "name": "Clawboo",
+   "what": {
+    "en": "Free MIT-licensed self-hosted dashboard that coordinates a team of AI agents through a shared task board.",
+    "zh": "免费、MIT 许可的自托管控制面板，通过共享任务看板协调一队 AI 智能体。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "clawx",
+   "name": "ClawX",
+   "what": {
+    "en": "Local Electron desktop app that bundles a patched OpenClaw runtime behind a graphical interface for chat, agents, channels and skills.",
+    "zh": "本地 Electron 桌面应用，以图形界面封装打过补丁的 OpenClaw 运行时，用于聊天、智能体、频道和技能。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "desktop",
+    "telegram",
+    "whatsapp",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "via": "openclaw"
+   }
+  },
+  {
+   "id": "codync",
+   "name": "Codync",
+   "what": {
+    "en": "Open-source host-and-client app that turns coding agents into persistent bots reachable from desktop or phone.",
+    "zh": "开源的主机加客户端应用，把编程智能体变成可从桌面或手机访问的持久机器人。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile",
+    "voice",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "maybe",
+    "webhook": true
+   }
+  },
+  {
+   "id": "coucou",
+   "name": "Coucou",
+   "what": {
+    "en": "Open-source desktop companion that sits around coding-agent sessions and shows activity and permission requests.",
+    "zh": "开源桌面伴侣，伴随编程智能体会话运行，显示活动和权限请求。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile",
+    "voice",
+    "whatsapp"
+   ],
+   "routes": {},
+   "why_none": "undocumented"
+  },
+  {
+   "id": "craftbot",
+   "name": "CraftBot",
+   "what": {
+    "en": "Self-hosted general-purpose agent harness with a browser interface and CLI, plus a hosted always-on option.",
+    "zh": "自托管的通用智能体运行框架，带浏览器界面和 CLI，另有托管的常驻在线选项。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "telegram",
+    "discord"
+   ],
+   "routes": {
+    "memory": "direct",
+    "command": true
+   }
+  },
+  {
+   "id": "crew",
+   "name": "Crew",
+   "what": {
+    "en": "Hosted work assistant (crew.you) that turns connected mail, calendar and files into briefings and reply drafts.",
+    "zh": "托管工作助手（crew.you），把已连接的邮件、日历和文件整理成简报和回复草稿。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "voice",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "cubebot",
+   "name": "Cubebot",
+   "what": {
+    "en": "Open-source self-hosted platform where each agent has a name, memory, workspace and its own computer.",
+    "zh": "开源自托管平台，每个智能体都有名字、记忆、工作区和自己的电脑。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "mobile",
+    "voice"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "cue",
+   "name": "Cue",
+   "what": {
+    "en": "Proprietary cloud service from Manus for personal AI agents that can each have an email, phone number, wallet and cloud computer.",
+    "zh": "Manus 的专有云服务，提供个人 AI 智能体，每个可拥有邮箱、电话号码、钱包和云端电脑。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "imessage",
+    "email",
+    "other"
+   ],
+   "routes": {
+    "http": true,
+    "email": true
+   },
+   "recipes": [
+    {
+     "route": "http",
+     "config": {
+      "url": "https://api.manus.ai/v2/task.sendMessage",
+      "header": "x-manus-api-key",
+      "bodyTemplate": "{\"task_id\": \"agent-default-main_task\", \"message\": {\"content\": \"{prompt}\"}}",
+      "idPath": "task_id",
+      "statusUrl": "/v2/task.detail?task_id={id}",
+      "statusPath": "task.status",
+      "doneValues": "stopped",
+      "failedValues": "error",
+      "replyUrl": "/v2/task.listMessages?task_id={id}&order=desc&limit=5",
+      "replyPath": "messages[type=assistant_message].first.assistant_message.content"
+     },
+     "basis": "docs",
+     "key": {
+      "en": "A Manus API key. Cue has no interface of its own; its agents are reached through the Manus API.",
+      "zh": "Manus 的 API key。Cue 自己没有接口，它的智能体要通过 Manus 的接口访问。"
+     },
+     "gaps": {
+      "en": "This writes to your default agent’s main conversation. For another agent, replace the task id in the request body with that agent’s main task id.",
+      "zh": "这条写进的是默认智能体的主对话。要找别的智能体，把请求正文里的 task id 换成那个智能体的主任务编号。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "deskfolk",
+   "name": "Deskfolk",
+   "what": {
+    "en": "Open-source desktop workspace for delegating work to AI bots and inspecting what they return.",
+    "zh": "开源桌面工作空间，用于把工作委派给 AI 机器人并检查其返回的结果。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes"
+   }
+  },
+  {
+   "id": "ds-bot",
+   "name": "DS Bot",
+   "what": {
+    "en": "Independent open-source project that adds a team of persistent bots to DeepSeek Harness, as a desktop app or Docker server.",
+    "zh": "独立开源项目，为 DeepSeek Harness 添加一队持久机器人，可作为桌面应用或 Docker 服务器运行。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "dsh-godbot",
+   "name": "DSH Godbot",
+   "what": {
+    "en": "MIT-licensed multi-agent team workbench plugin inside DSH Web that unites Claude Code, Codex, Antigravity and DSH, with an Android companion.",
+    "zh": "DSH Web 内采用 MIT 许可的多智能体团队工作台插件，整合 Claude Code、Codex、Antigravity 和 DSH，配有 Android 伴侣应用。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes",
+    "source": "stdio",
+    "command": true,
+    "webhook": true
+   }
+  },
+  {
+   "id": "ducter",
+   "name": "Ducter",
+   "what": {
+    "en": "Apache-2.0 personal AI and multi-harness workspace that runs on a Mac or headless Linux server, with mobile apps and messaging channels.",
+    "zh": "采用 Apache-2.0 许可的个人 AI 与多运行框架工作空间，运行于 Mac 或无头 Linux 服务器，配有手机应用和消息渠道。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "telegram",
+    "slack",
+    "imessage",
+    "other"
+   ],
+   "routes": {
+    "memory": "indirect"
+   }
+  },
+  {
+   "id": "dusk-bot",
+   "name": "dusk bot",
+   "what": {
+    "en": "Source-available desktop app where AI helpers appear as chat contacts, each with its own job, memory, browser and desktop.",
+    "zh": "源码可见的桌面应用，AI 助手以聊天联系人形式出现，各有自己的职责、记忆、浏览器和桌面。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "PolyForm Noncommercial 1.0.0 (source-available)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "email"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes",
+    "source": "stdio",
+    "webhook": true,
+    "email": true
+   }
+  },
+  {
+   "id": "folk",
+   "name": "Folk",
+   "what": {
+    "en": "Hosted personal assistant and AI-character app from Nozomio Labs reached through messaging apps, the web and an iPhone app.",
+    "zh": "Nozomio Labs 的托管个人助手和 AI 角色应用，可通过聊天软件、网页和 iPhone 应用使用。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "mobile",
+    "voice",
+    "telegram",
+    "whatsapp",
+    "imessage"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "friday",
+   "name": "Friday",
+   "what": {
+    "en": "Local-first open-source desktop workspace that coordinates many coding-agent CLIs with shared memory, routines and a crew of AI teammates.",
+    "zh": "本地优先的开源桌面工作空间，以共享记忆、例行任务和一队 AI 队友协调多个编程智能体 CLI。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes",
+    "source": "stdio",
+    "webhook": true
+   }
+  },
+  {
+   "id": "frockbot",
+   "name": "FrockBot",
+   "what": {
+    "en": "Persistent-bot runtime with named bots, memory, tools and routines that runs on Cloudflare, hosted or deployed to your own Cloudflare account.",
+    "zh": "持久机器人运行时，含命名机器人、记忆、工具和例行任务，运行于 Cloudflare，可托管或部署到自己的 Cloudflare 账户。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile",
+    "voice",
+    "imessage"
+   ],
+   "routes": {
+    "webhook": true
+   }
+  },
+  {
+   "id": "fulldots",
+   "name": "FullDots",
+   "what": {
+    "en": "Open-source app for creating AI coworkers called Dots, each with a role, model, tools and optionally its own computer.",
+    "zh": "开源应用，用于创建名为 Dots 的 AI 同事，每个都有角色、模型、工具，并可拥有自己的电脑。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "telegram",
+    "slack"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "gawkbot",
+   "name": "Gawkbot",
+   "what": {
+    "en": "Mac-first app that discovers the coding agents on your machine and packages them as scheduled bots with small apps and a notch inbox.",
+    "zh": "以 Mac 为主的应用，发现你机器上的编程智能体，并打包成定时机器人，配有小应用和刘海收件箱。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Sustainable Use License (source-available)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "indirect"
+   }
+  },
+  {
+   "id": "go-bot",
+   "name": "Go Bot",
+   "what": {
+    "en": "Open-source self-hosted personal agent written in Go with its own harness, run in Docker with web, mobile and desktop clients.",
+    "zh": "用 Go 编写的开源自托管个人智能体，自带运行框架，在 Docker 中运行，配有 Web、手机和桌面客户端。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct",
+    "http": true
+   },
+   "note": {
+    "en": "It has an HTTP interface, but its public pages do not fully describe the call that sends a message and returns the answer. Fill in the form from its API reference.",
+    "zh": "它有 HTTP 接口，但公开页面没把“发一条消息、拿回回答”这个调用写全。要对着它的接口文档自己填表。"
+   }
+  },
+  {
+   "id": "grok-bot",
+   "name": "Grok Bot",
+   "what": {
+    "en": "Closed hosted service that gives AI teammates (Bots) a shared cloud computer, apps and routines.",
+    "zh": "闭源托管服务，为 AI 队友（Bots）提供共享的云端电脑、应用和例行任务。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "desktop",
+    "mobile",
+    "voice",
+    "slack",
+    "email",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true,
+    "email": true
+   }
+  },
+  {
+   "id": "grokked-bot",
+   "name": "Grokked Bot",
+   "what": {
+    "en": "Self-hosted computer-use harness where each bot works in a Linux desktop container controlled by a local daemon, with a Tauri desktop app.",
+    "zh": "自托管的电脑操作框架，每个机器人在由本地守护进程控制的 Linux 桌面容器中工作，配有 Tauri 桌面应用。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "unknown (public repo, no LICENSE file found)",
+   "open": false,
+   "channels": [
+    "desktop",
+    "slack"
+   ],
+   "routes": {
+    "http": true,
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "http",
+     "config": {
+      "url": "{HOOK_URL}",
+      "bodyTemplate": "{\"prompt\": \"{prompt}\", \"wait\": 120}",
+      "replyPath": "answer",
+      "timeoutSec": 150
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "HOOK_URL",
+       "label": {
+        "en": "The bot’s own hook address",
+        "zh": "这个机器人自己的 hook 地址"
+       },
+       "hint": {
+        "en": "Copy it from the bot’s Triggers tab. It must start with https://.",
+        "zh": "在机器人的 Triggers 页里复制，必须是 https:// 开头。"
+       }
+      }
+     ],
+     "key": {
+      "en": "The hook’s own token, from the same Triggers tab.",
+      "zh": "这个 hook 自己的令牌，在同一个 Triggers 页里。"
+     },
+     "gaps": {
+      "en": "Its other interface (/v1/runs) is not used here: its documentation does not show what that call returns.",
+      "zh": "它的另一个接口（/v1/runs）这里没用：文档没写那个调用返回什么。"
+     },
+     "label": {
+      "en": "Through the bot’s hook (waits for the answer)",
+      "zh": "走机器人的 hook（等它回答）"
+     }
+    }
+   ]
+  },
+  {
+   "id": "guaca",
+   "name": "Guaca",
+   "what": {
+    "en": "Free AGPL app where AI agents talk to each other on a host you run on your Mac or a server.",
+    "zh": "免费的 AGPL 应用，AI 智能体在你运行于 Mac 或服务器的主机上相互对话。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "AGPL-3.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "guilds",
+   "name": "Guilds",
+   "what": {
+    "en": "Self-hosted Docker server with a browser UI that organizes persistent agents into teams with shared conversations, notes and tools.",
+    "zh": "自托管的 Docker 服务器，带浏览器界面，把持久智能体组织成共享对话、笔记和工具的团队。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "unknown",
+   "license": "AGPL-3.0",
+   "open": true,
+   "channels": [
+    "web"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "gumloop",
+   "name": "Gumloop",
+   "what": {
+    "en": "Hosted platform for company AI agents and workflows, with Gumball as each member's personal assistant.",
+    "zh": "面向企业 AI 智能体和工作流的托管平台，并以 Gumball 作为每位成员的个人助手。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "voice",
+    "slack",
+    "imessage",
+    "email",
+    "sms",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "command": true,
+    "http": true,
+    "webhook": true,
+    "email": true,
+    "source": "http"
+   },
+   "recipes": [
+    {
+     "route": "http",
+     "config": {
+      "url": "https://api.gumloop.com/api/v1/agents/{AGENT_ID}/sessions",
+      "bodyTemplate": "{\"input\": \"{prompt}\"}",
+      "idPath": "session.id",
+      "statusUrl": "/api/v1/sessions/{id}",
+      "statusPath": "session.state",
+      "doneValues": "completed",
+      "failedValues": "failed",
+      "replyPath": "session.messages[role=assistant].last.content"
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "AGENT_ID",
+       "label": {
+        "en": "Id of the agent",
+        "zh": "智能体的编号"
+       }
+      }
+     ],
+     "key": {
+      "en": "A personal API key with the \"Run agents\" permission (team keys cannot start sessions).",
+      "zh": "带 Run agents 权限的个人 API key（团队 key 不能发起会话）。"
+     },
+     "gaps": {
+      "en": "Some pages of its reference say a personal key also needs a header x-auth-key with your user id. If it answers 401, add that under \"extra headers\".",
+      "zh": "它的参考文档有几页说个人 key 还要带一个 x-auth-key 头，值是你的用户编号。如果返回 401，在“额外的请求头”里加上。"
+     }
+    },
+    {
+     "route": "source",
+     "config": {
+      "url": "https://mcp.gumloop.com/gumloop/mcp",
+      "oauth": true
+     },
+     "basis": "docs"
+    }
+   ]
+  },
+  {
+   "id": "happy",
+   "name": "Happy",
+   "what": {
+    "en": "Open-source mobile, desktop and web clients plus an agent runtime for running and remotely controlling coding agents through an encrypted relay.",
+    "zh": "开源的手机、桌面和 Web 客户端及智能体运行时，通过加密中继运行并远程控制编程智能体。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes"
+   }
+  },
+  {
+   "id": "hark-pro",
+   "name": "Hark Pro",
+   "what": {
+    "en": "Free closed AI assistant that browses the web for you from a cloud computer.",
+    "zh": "免费的闭源 AI 助手，在云端电脑上替你浏览网页。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "slack",
+    "imessage",
+    "other"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "hermes-agent",
+   "name": "Hermes Agent",
+   "what": {
+    "en": "Open-source configurable agent runtime from Nous Research with persistent memory, skills, delegation, scheduled work and a messaging gateway.",
+    "zh": "Nous Research 的开源可配置智能体运行时，具备持久记忆、技能、任务委派、定时工作和消息网关。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "voice",
+    "telegram",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "openai": true,
+    "source": "stdio",
+    "http": true,
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "openai",
+     "config": {
+      "baseUrl": "http://localhost:8642/v1",
+      "model": "hermes-agent"
+     },
+     "basis": "docs",
+     "key": {
+      "en": "The value you chose for API_SERVER_KEY.",
+      "zh": "你自己给 API_SERVER_KEY 定的那个值。"
+     },
+     "setup": {
+      "en": "Off by default. Set API_SERVER_ENABLED=true and an API_SERVER_KEY in ~/.hermes/.env, then start \"hermes gateway\".",
+      "zh": "默认是关的。在 ~/.hermes/.env 里设 API_SERVER_ENABLED=true 和一个 API_SERVER_KEY，然后运行 hermes gateway。"
+     }
+    },
+    {
+     "route": "source",
+     "config": {
+      "command": [
+       "hermes",
+       "mcp-serve"
+      ]
+     },
+     "basis": "docs",
+     "setup": {
+      "en": "Needs the mcp-serve plugin: run \"hermes plugins install mcp-serve\" once.",
+      "zh": "要先装一次插件：hermes plugins install mcp-serve。"
+     }
+    },
+    {
+     "route": "http",
+     "config": {
+      "url": "http://localhost:8642/v1/runs",
+      "bodyTemplate": "{\"input\": \"{prompt}\"}",
+      "idPath": "run_id",
+      "statusUrl": "/v1/runs/{id}",
+      "statusPath": "status",
+      "doneValues": "completed",
+      "failedValues": "failed, cancelled, interrupted",
+      "replyPath": "output"
+     },
+     "basis": "docs",
+     "key": {
+      "en": "The same API_SERVER_KEY.",
+      "zh": "同一个 API_SERVER_KEY。"
+     },
+     "label": {
+      "en": "Runs API (waits for the run to finish)",
+      "zh": "Runs 接口（等任务跑完）"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hirealpha",
+   "name": "HireAlpha",
+   "what": {
+    "en": "Hosted AI contacts (personas) that you text in Apple Messages.",
+    "zh": "托管的 AI 联系人（persona），可在 Apple Messages 中发消息交流。"
+   },
+   "kind": "messaging-only",
+   "status": "waitlist",
+   "license": "unknown (public repo without a license file)",
+   "open": false,
+   "channels": [
+    "web",
+    "imessage",
+    "sms"
+   ],
+   "routes": {},
+   "why_none": "waitlist"
+  },
+  {
+   "id": "hivekeep",
+   "name": "Hivekeep",
+   "what": {
+    "en": "Self-hosted single-container platform for persistent personal agents that keep conversations, memory and collaborate with each other.",
+    "zh": "自托管的单容器平台，供持久个人智能体保存对话和记忆并相互协作。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "mobile",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "hops",
+   "name": "Hops",
+   "what": {
+    "en": "Hosted team workspace with shared chats, docs and tables and one built-in AI agent for the whole team.",
+    "zh": "托管的团队工作空间，含共享聊天、文档和表格，并为整个团队内置一个 AI 智能体。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "instinct",
+   "name": "Instinct",
+   "what": {
+    "en": "Free invite-gated personal AI assistant from Spear Street Technology that you text or call.",
+    "zh": "Spear Street Technology 的免费个人 AI 助手，需邀请才能使用，可发短信或打电话联系。"
+   },
+   "kind": "messaging-only",
+   "status": "waitlist",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "voice",
+    "whatsapp",
+    "imessage",
+    "email",
+    "sms"
+   ],
+   "routes": {
+    "email": true
+   }
+  },
+  {
+   "id": "invisible-dots",
+   "name": "Invisible Dots",
+   "what": {
+    "en": "Self-hosted open-source assistant where each agent (Dot) has its own virtual Linux computer with a persistent disk.",
+    "zh": "自托管的开源助手，每个智能体（Dot）都有自己带持久磁盘的虚拟 Linux 电脑。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "telegram",
+    "whatsapp",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "http": true
+   },
+   "note": {
+    "en": "It has an HTTP interface, but its public pages do not fully describe the call that sends a message and returns the answer. Fill in the form from its API reference.",
+    "zh": "它有 HTTP 接口，但公开页面没把“发一条消息、拿回回答”这个调用写全。要对着它的接口文档自己填表。"
+   }
+  },
+  {
+   "id": "kepcup",
+   "name": "KepCup",
+   "what": {
+    "en": "Personal multi-bot assistant that runs locally as a desktop app or as a self-hosted headless Node.js server.",
+    "zh": "个人多机器人助手，可作为桌面应用在本地运行，或作为自托管的无头 Node.js 服务器运行。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "in-development",
+   "license": "GPL-3.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "maybe"
+   }
+  },
+  {
+   "id": "klex-bots",
+   "name": "Klex Bots",
+   "what": {
+    "en": "Open-source team agent runtime where each bot is a durable coworker whose tools, machines and incoming messages are connected through MCP.",
+    "zh": "开源的团队智能体运行时，每个机器人是长期同事，其工具、机器和收到的消息都通过 MCP 连接。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "voice",
+    "telegram",
+    "slack",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "kuvo-code",
+   "name": "Kuvo Code",
+   "what": {
+    "en": "Native Mac coding workspace with persistent bots built on an unmodified OpenCode engine, with headless boxes on your own Linux server or remote Mac.",
+    "zh": "原生 Mac 编程工作空间，持久机器人基于未修改的 OpenCode 引擎，并可在自己的 Linux 服务器或远程 Mac 上运行无头实例。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "PolyForm Noncommercial 1.0.0 (source-available)",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "kwant",
+   "name": "Kwant",
+   "what": {
+    "en": "Self-hosted open-source bot team that runs on a laptop, VPS or Docker and coordinates CLI and API engines.",
+    "zh": "自托管的开源机器人团队，可在笔记本电脑、VPS 或 Docker 上运行，并协调 CLI 和 API 引擎。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "AGPL-3.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "telegram"
+   ],
+   "routes": {
+    "memory": "direct"
+   },
+   "note": {
+    "en": "Its documented API lists connections and activity; no call that sends a message to a bot is documented.",
+    "zh": "它公开的接口只能列出连接和活动，没有给机器人发消息的调用。"
+   }
+  },
+  {
+   "id": "kylon",
+   "name": "Kylon",
+   "what": {
+    "en": "Managed cloud company workspace where people and AI agents collaborate in shared rooms and automations.",
+    "zh": "托管式云端企业工作空间，人与 AI 智能体在共享房间和自动化流程中协作。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "littleguys",
+   "name": "littleguys",
+   "what": {
+    "en": "Free open-source desktop app that shows the AI agents you already run as chat contacts; it does not run agents or models itself.",
+    "zh": "免费开源桌面应用，把你已在运行的 AI 智能体显示为聊天联系人，本身不运行智能体或模型。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "desktop"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "acp": "yes"
+   }
+  },
+  {
+   "id": "lobehub",
+   "name": "LobeHub",
+   "what": {
+    "en": "Team agent workspace for AI coworkers, available as LobeHub Cloud, self-hosted (Docker/Vercel) and desktop and mobile apps.",
+    "zh": "面向 AI 同事的团队智能体工作空间，提供 LobeHub Cloud、自托管（Docker/Vercel）以及桌面和手机应用。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "LobeHub Community License (Apache-2.0 based with extra conditions)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "lorca",
+   "name": "Lorca",
+   "what": {
+    "en": "Free open-source app for running a small team of named AI bots on computers you own (Runners), with paired phone apps.",
+    "zh": "免费开源应用，在你自己的电脑（Runners）上运行一小队命名 AI 机器人，并配有配对的手机应用。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "GPL-3.0",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile",
+    "telegram",
+    "slack"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "luke",
+   "name": "Luke",
+   "what": {
+    "en": "Closed-source voice and text personal assistant app for the Mac by Thinking Oracle with editable memory and saved skills.",
+    "zh": "Thinking Oracle 的闭源 Mac 语音和文字个人助手应用，带可编辑的记忆和已保存的技能。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "closed (skills catalog Apache-2.0)",
+   "open": false,
+   "channels": [
+    "desktop",
+    "voice",
+    "telegram",
+    "whatsapp"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "mandala",
+   "name": "Mandala",
+   "what": {
+    "en": "Source-available local desktop control room that unifies 14 AI coding and assistant CLIs with per-agent memory and a project wiki.",
+    "zh": "源码可见的本地桌面控制室，整合 14 种 AI 编程和助手 CLI，带每个智能体的记忆和项目 wiki。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Mandala Source-Available License v1.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "telegram"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "martin",
+   "name": "Martin",
+   "what": {
+    "en": "Closed hosted personal AI assistant by DCWU that handles email, calendar, reminders, texts and calls.",
+    "zh": "DCWU 的闭源托管个人 AI 助手，处理邮件、日历、提醒、短信和电话。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "mobile",
+    "voice",
+    "slack",
+    "whatsapp",
+    "email",
+    "sms"
+   ],
+   "routes": {
+    "email": true
+   }
+  },
+  {
+   "id": "mausbot",
+   "name": "MausBot",
+   "what": {
+    "en": "Personal/team agent workspace (OpenMausBot) where each bot has its own identity, model and tools; desktop-first with self-host and cloud options.",
+    "zh": "个人及团队智能体工作空间（OpenMausBot），每个机器人有自己的身份、模型和工具，以桌面为主，可自托管或用云端。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Apache-2.0 (enterprise folder and MausBot Cloud under separate terms)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes",
+    "source": "stdio",
+    "command": true,
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "command",
+     "config": {
+      "argv": [
+       "openmausbot",
+       "run",
+       "{BOT}",
+       "{prompt}",
+       "--json"
+      ]
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "BOT",
+       "label": {
+        "en": "Name of the bot",
+        "zh": "机器人的名字"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mercury-agent",
+   "name": "Mercury Agent",
+   "what": {
+    "en": "Self-hosted personal agent runtime giving one persistent assistant reachable from terminal, local web dashboard and chat apps.",
+    "zh": "自托管的个人智能体运行时，提供一个持久助手，可从终端、本地 Web 控制台和聊天应用访问。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT (Mercury Cloud separate)",
+   "open": true,
+   "channels": [
+    "web",
+    "voice",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "webhook": true
+   }
+  },
+  {
+   "id": "mexerica",
+   "name": "Mexerica",
+   "what": {
+    "en": "Waitlisted workspace where a lead bot splits requests among specialist bots running on the user's own hardware and existing AI plans.",
+    "zh": "需排队等候的工作空间，主机器人把请求分给专职机器人，后者运行在用户自己的硬件和已有的 AI 套餐上。"
+   },
+   "kind": "desktop-app",
+   "status": "waitlist",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "desktop",
+    "mobile",
+    "voice"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "migoo",
+   "name": "Migoo",
+   "what": {
+    "en": "Hosted video agent that turns a product link, image or brief into batches of short product videos and images.",
+    "zh": "托管的视频智能体，把产品链接、图片或简述批量生成产品短视频和图片。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "mobile"
+   ],
+   "routes": {
+    "source": "http"
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "https://migoo.ai/mcp",
+      "oauth": true
+     },
+     "basis": "docs"
+    }
+   ]
+  },
+  {
+   "id": "munder-difflin",
+   "name": "Munder Difflin",
+   "what": {
+    "en": "Desktop app showing several command-line coding agents as characters in a pixel-art office with an orchestrator assigning work.",
+    "zh": "桌面应用，把多个命令行编程智能体显示为像素风办公室里的角色，由一个编排器分配工作。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT (Classic source; Pro workspace closed)",
+   "open": true,
+   "channels": [
+    "desktop",
+    "voice",
+    "telegram",
+    "slack",
+    "email"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true,
+    "email": true
+   }
+  },
+  {
+   "id": "murage",
+   "name": "Murage",
+   "what": {
+    "en": "Multi-agent workspace where a 'Chief of Staff' agent assembles and coordinates specialist agents with shared tools and memory.",
+    "zh": "多智能体工作空间，由 Chief of Staff 智能体组建并协调使用共享工具和记忆的专职智能体。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "AGPL-3.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "telegram"
+   ],
+   "routes": {
+    "memory": "indirect"
+   }
+  },
+  {
+   "id": "muse-bot",
+   "name": "Muse Bot",
+   "what": {
+    "en": "Meta's hosted personal agent that works in a private cloud computer and asks approval before sensitive actions.",
+    "zh": "Meta 的托管个人智能体，在私有云端电脑中工作，执行敏感操作前会请求批准。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "whatsapp",
+    "email"
+   ],
+   "routes": {
+    "email": true
+   }
+  },
+  {
+   "id": "mycellios",
+   "name": "Mycellios",
+   "what": {
+    "en": "Preview workspace for persistent agents ('Micos') using many model providers, local models or coding CLIs, with a hosted app and self-hostable server.",
+    "zh": "预览版的持久智能体（Micos）工作空间，可用多家模型提供商、本地模型或编程 CLI，提供托管应用和可自托管的服务器。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "in-development",
+   "license": "PolyForm Shield 1.0.0 (source-available; older versions GPL-3.0/Apache-2.0)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "maybe",
+    "webhook": true
+   }
+  },
+  {
+   "id": "myclaw",
+   "name": "MyClaw",
+   "what": {
+    "en": "Hosted service renting a cloud computer for AI agents with a selectable engine per agent.",
+    "zh": "托管服务，为 AI 智能体出租云端电脑，每个智能体可选择引擎。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "telegram",
+    "slack",
+    "whatsapp"
+   ],
+   "routes": {
+    "memory": "indirect"
+   }
+  },
+  {
+   "id": "myco",
+   "name": "Myco",
+   "what": {
+    "en": "Open-source self-hosted hub linking Claude Code, Codex and cloud agent sessions across computers and iPhone.",
+    "zh": "开源自托管的中枢，跨多台电脑和 iPhone 连接 Claude Code、Codex 和云端智能体会话。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "unknown",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "acp": "yes",
+    "command": true,
+    "http": true,
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "command",
+     "config": {
+      "argv": [
+       "myco",
+       "message",
+       "send",
+       "--to",
+       "{AGENT}",
+       "--body",
+       "{prompt}",
+       "--wait",
+       "15m"
+      ]
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "AGENT",
+       "label": {
+        "en": "Name of the agent",
+        "zh": "智能体的名字"
+       }
+      }
+     ]
+    },
+    {
+     "route": "http",
+     "config": {
+      "url": "{HOST}/v1/messages",
+      "bodyTemplate": "{\"to\": \"{AGENT}\", \"body\": \"{prompt}\"}",
+      "idPath": "message.id",
+      "statusUrl": "/v1/messages/{id}/reply",
+      "replyPath": "reply.body"
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "HOST",
+       "label": {
+        "en": "Address of your Myco hub",
+        "zh": "你的 Myco hub 的地址"
+       },
+       "placeholder": "http://127.0.0.1:7777"
+      },
+      {
+       "key": "AGENT",
+       "label": {
+        "en": "Name of the agent to write to",
+        "zh": "要找的智能体的名字"
+       }
+      }
+     ],
+     "key": {
+      "en": "The agent token of the sender, issued when an agent is registered.",
+      "zh": "发送方的智能体令牌，注册智能体时发的。"
+     },
+     "gaps": {
+      "en": "Its reference does not spell out the two field names used here (the id of the sent message, and the text inside the reply). If no answer arrives, correct them under \"more settings\".",
+      "zh": "它的文档没有明写这里用的两个字段名（发出消息的编号、回复里的正文）。如果收不到回答，在“更多设置”里改这两项。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nanobot",
+   "name": "NanoBot",
+   "what": {
+    "en": "HKUDS nanobot, a Python personal assistant run on your own computer or server with a gateway, web UI and many chat channels.",
+    "zh": "HKUDS 开发的 Python 个人助手，运行在自己的电脑或服务器上，带网关、Web 界面和多种聊天渠道。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "email",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "command": true,
+    "email": true
+   },
+   "recipes": [
+    {
+     "route": "command",
+     "config": {
+      "argv": [
+       "nanobot",
+       "agent",
+       "-m",
+       "{prompt}"
+      ]
+     },
+     "basis": "docs"
+    }
+   ]
+  },
+  {
+   "id": "nanoclaw",
+   "name": "NanoClaw",
+   "what": {
+    "en": "Self-hosted assistant running on your own machine that replies through messaging channels you configure, built on Claude Code.",
+    "zh": "基于 Claude Code 构建的自托管助手，运行在你自己的机器上，通过你配置的消息渠道回复。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "telegram",
+    "slack",
+    "whatsapp",
+    "imessage",
+    "email",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "email": true
+   }
+  },
+  {
+   "id": "nod",
+   "name": "Nod",
+   "what": {
+    "en": "Free open-source assistant from n8n Labs that runs on your computer (or a Docker server) with your chosen model.",
+    "zh": "n8n Labs 的免费开源助手，在你的电脑（或 Docker 服务器）上用你选择的模型运行。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Apache-2.0 (optional speech component has GPL-3.0-or-later parts)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "voice",
+    "telegram",
+    "whatsapp"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "noid-bot",
+   "name": "Noid Bot",
+   "what": {
+    "en": "Self-hosted mobile-first web workspace for persistent Pi agents (fork of Pi Pocket on Pi Durable).",
+    "zh": "自托管、移动优先的 Web 工作空间，供持久 Pi 智能体使用（Pi Pocket 的分支，基于 Pi Durable）。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "unknown",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web"
+   ],
+   "routes": {
+    "webhook": true
+   }
+  },
+  {
+   "id": "noodle",
+   "name": "Noodle",
+   "what": {
+    "en": "Family of Apple-focused apps for personal AI agents with a Mac hub, iPhone/iPad companion and headless Linux server.",
+    "zh": "面向 Apple 平台的个人 AI 智能体应用系列，包括 Mac 中枢、iPhone/iPad 伴侣应用和无头 Linux 服务器。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "FSL-1.1-ALv2 (source-available; each version becomes Apache-2.0 after two years)",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile",
+    "voice"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "nordus",
+   "name": "Nordus",
+   "what": {
+    "en": "Brazilian self-hostable workspace combining people, bots and execution computers around ongoing conversations.",
+    "zh": "巴西的可自托管工作空间，围绕持续对话把人、机器人和执行用的电脑结合起来。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes",
+    "source": "stdio",
+    "command": true,
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "command": [
+       "nordus",
+       "mcp"
+      ],
+      "token_env": "NORDUS_TOKEN"
+     },
+     "basis": "docs",
+     "setup": {
+      "en": "The Nordus desktop app must be running. Read-only tools need no token.",
+      "zh": "Nordus 桌面应用要开着。只读的工具不需要令牌。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "notis",
+   "name": "Notis",
+   "what": {
+    "en": "Hosted assistant that takes voice notes and messages from chat apps and works in your connected apps.",
+    "zh": "托管助手，接收来自聊天应用的语音备忘和消息，并在你已连接的应用中工作。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed (npm CLI @notis_ai/cli lists MIT)",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "voice",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "imessage",
+    "email"
+   ],
+   "routes": {
+    "memory": "direct",
+    "source": "http",
+    "webhook": true,
+    "email": true
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "https://mcp.notis.ai/mcp",
+      "oauth": true
+     },
+     "basis": "docs"
+    }
+   ]
+  },
+  {
+   "id": "nuphos",
+   "name": "Nuphos",
+   "what": {
+    "en": "Shared-session AI agent for technical teams, running on a local computer, a team server or managed compute.",
+    "zh": "面向技术团队的共享会话 AI 智能体，可运行在本地电脑、团队服务器或托管算力上。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Apache-2.0 (hosted service under separate terms)",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile",
+    "slack",
+    "discord"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "acp": "maybe",
+    "webhook": true
+   }
+  },
+  {
+   "id": "odessia",
+   "name": "Odessia",
+   "what": {
+    "en": "Former cloud travel assistant for trip planning, reservations and price monitoring, closed after an acquisition.",
+    "zh": "曾经的云端旅行助手，用于行程规划、预订和价格监控，被收购后已关闭。"
+   },
+   "kind": "cloud-service",
+   "status": "ended",
+   "license": "unknown",
+   "open": false,
+   "channels": [
+    "desktop",
+    "email",
+    "other"
+   ],
+   "routes": {},
+   "why_none": "ended"
+  },
+  {
+   "id": "oh-my-hermes",
+   "name": "Oh My Hermes",
+   "what": {
+    "en": "Local operating layer and skill pack on top of Hermes Agent that configures and routes each Hermes run, with CLI and beta desktop app.",
+    "zh": "建立在 Hermes Agent 之上的本地操作层和技能包，配置并路由每次 Hermes 运行，带 CLI 和测试版桌面应用。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "desktop",
+    "other"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "source": "stdio",
+    "via": "hermes-agent"
+   }
+  },
+  {
+   "id": "ollie",
+   "name": "Ollie",
+   "what": {
+    "en": "Closed text-message family assistant for calendars, school email and meals, now shut down.",
+    "zh": "闭源的短信家庭助手，用于日历、学校邮件和餐食，现已停止服务。"
+   },
+   "kind": "messaging-only",
+   "status": "ended",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "mobile",
+    "imessage",
+    "sms"
+   ],
+   "routes": {},
+   "why_none": "ended"
+  },
+  {
+   "id": "olympus-coder",
+   "name": "Olympus Coder",
+   "what": {
+    "en": "Free open-source workspace that runs 18+ ACP coding agents with shared memory and encrypted phone access.",
+    "zh": "免费开源工作空间，运行 18 种以上 ACP 编程智能体，带共享记忆和加密的手机访问。"
+   },
+   "kind": "desktop-app",
+   "status": "unknown",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "maybe",
+    "source": "stdio"
+   }
+  },
+  {
+   "id": "omnibots",
+   "name": "Omnibots",
+   "what": {
+    "en": "Closed-source Mac and iPhone app running teams of named bots on your existing Codex or Claude Code accounts.",
+    "zh": "闭源的 Mac 和 iPhone 应用，用你已有的 Codex 或 Claude Code 账户运行多队命名机器人。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "indirect"
+   }
+  },
+  {
+   "id": "open-super-agent",
+   "name": "Open Super Agent",
+   "what": {
+    "en": "Self-hosted team of persistent bots that chat, delegate longer work and use a visible computer.",
+    "zh": "自托管的持久机器人团队，可聊天、委派较长的工作，并使用一台可见的电脑。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "in-development",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "telegram",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "openai-dots",
+   "name": "OpenAI Dots",
+   "what": {
+    "en": "Persistent agent inside ChatGPT ('dots') that keeps assignments moving with memory, connected apps and its own cloud computer.",
+    "zh": "ChatGPT 内的持久智能体（dots），凭借记忆、已连接的应用和自己的云端电脑持续推进任务。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "slack",
+    "imessage",
+    "other"
+   ],
+   "routes": {
+    "email": true
+   },
+   "recipes": [
+    {
+     "route": "email",
+     "config": {},
+     "basis": "docs",
+     "setup": {
+      "en": "Each dot can have its own @dotmail.com address, and it only reads mail from its owner. So write from the mailbox your account there uses. Not every account has this switched on.",
+      "zh": "每个 dot 可以有自己的 @dotmail.com 地址，而且只看主人发来的信，所以要用你在那边登记的邮箱来发。不是每个账号都开了这项。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "openbot",
+   "name": "OpenBot",
+   "what": {
+    "en": "Local-first desktop workspace (nightly-labs) for persistent AI teammate agents, with mobile clients and hosted or self-hosted servers.",
+    "zh": "本地优先的桌面工作空间（nightly-labs），供持久的 AI 队友智能体使用，配有手机客户端和托管或自托管服务器。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "PolyForm Noncommercial 1.0.0 (source-available; commercial use needs a separate license)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "telegram",
+    "slack",
+    "discord"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes",
+    "webhook": true
+   }
+  },
+  {
+   "id": "openbot-copilotkit",
+   "name": "OpenBot · CopilotKit",
+   "what": {
+    "en": "CopilotKit's workspace for persistent AI assistants (Bots) that runs on a desktop or is deployed for a team.",
+    "zh": "CopilotKit 的持久 AI 助手（Bots）工作空间，可在桌面运行或为团队部署。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT (depends on separately licensed CopilotKit Intelligence)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "slack",
+    "sms",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "http": true,
+    "webhook": true,
+    "agui": true
+   },
+   "note": {
+    "en": "It has an HTTP interface, but its public pages do not fully describe the call that sends a message and returns the answer. Fill in the form from its API reference.",
+    "zh": "它有 HTTP 接口，但公开页面没把“发一条消息、拿回回答”这个调用写全。要对着它的接口文档自己填表。"
+   }
+  },
+  {
+   "id": "openbots-r2hu1",
+   "name": "Openbots · r2hu1",
+   "what": {
+    "en": "Self-hosted web app where each AI agent gets its own cloud desktop, memory and scheduled jobs.",
+    "zh": "自托管的 Web 应用，每个 AI 智能体都有自己的云端桌面、记忆和定时任务。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT per README (no LICENSE file in repo)",
+   "open": true,
+   "channels": [
+    "web"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "openclaw",
+   "name": "OpenClaw",
+   "what": {
+    "en": "Configurable personal assistant built on a self-hosted Gateway that connects chat channels, apps, models and tools.",
+    "zh": "可配置的个人助手，基于自托管的 Gateway 构建，连接聊天渠道、应用、模型和工具。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "discord"
+   ],
+   "routes": {
+    "memory": "direct",
+    "openai": true,
+    "acp": "maybe",
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "openai",
+     "config": {
+      "baseUrl": "http://127.0.0.1:18789",
+      "model": "openclaw/default"
+     },
+     "basis": "docs",
+     "key": {
+      "en": "The gateway token (gateway.auth.token, or OPENCLAW_GATEWAY_TOKEN).",
+      "zh": "网关令牌（gateway.auth.token，或 OPENCLAW_GATEWAY_TOKEN）。"
+     },
+     "setup": {
+      "en": "The endpoint is off by default: switch on gateway.http.endpoints.chatCompletions.enabled in the Gateway settings. The model name picks an agent: openclaw/default, or openclaw/ followed by an agent id.",
+      "zh": "这个接口默认是关的：在 Gateway 设置里打开 gateway.http.endpoints.chatCompletions.enabled。模型名用来选智能体：openclaw/default，或 openclaw/ 加智能体编号。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "opendots-copilotkit",
+   "name": "OpenDots · CopilotKit",
+   "what": {
+    "en": "CopilotKit starter template for building always-on AI assistants called Dots; needs the separate CopilotKit Intelligence service.",
+    "zh": "CopilotKit 的入门模板，用于构建名为 Dots 的常驻 AI 助手，需要另行使用 CopilotKit Intelligence 服务。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "in-development",
+   "license": "MIT (CopilotKit Intelligence separately licensed)",
+   "open": true,
+   "channels": [
+    "web",
+    "voice",
+    "slack"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "openduet-copilotkit",
+   "name": "OpenDuet · CopilotKit",
+   "what": {
+    "en": "CopilotKit's open-source proactive assistant template built on OpenBot (morning brief, mail triage, asks before acting).",
+    "zh": "CopilotKit 基于 OpenBot 构建的开源主动式助手模板，含晨间简报、邮件分拣，并在行动前询问。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "in-development",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "slack",
+    "other"
+   ],
+   "routes": {
+    "agui": true
+   }
+  },
+  {
+   "id": "openfuse-copilotkit",
+   "name": "OpenFuse · CopilotKit",
+   "what": {
+    "en": "Self-hostable personal-agent app template from CopilotKit with a persistent browser, optional Linux workspace, background tasks and web/phone clients.",
+    "zh": "CopilotKit 的可自托管个人智能体应用模板，含持久浏览器、可选 Linux 工作区、后台任务和 Web 及手机客户端。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "in-development",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "mobile"
+   ],
+   "routes": {
+    "agui": true
+   }
+  },
+  {
+   "id": "openinstinct",
+   "name": "OpenInstinct",
+   "what": {
+    "en": "Self-hostable personal assistant from Merit Systems reached over iMessage (via Linq) and web chat, with a cloud browser for errands.",
+    "zh": "Merit Systems 的可自托管个人助手，通过 iMessage（经 Linq）和网页聊天使用，并用云端浏览器办理杂事。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "unknown",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "imessage"
+   ],
+   "routes": {},
+   "why_none": "undocumented"
+  },
+  {
+   "id": "openmeld",
+   "name": "OpenMeld",
+   "what": {
+    "en": "Collaboration layer (shared Spaces) where people, cloud agents and locally running agent CLIs work together.",
+    "zh": "协作层（共享 Spaces），让人、云端智能体和本地运行的智能体 CLI 一起工作。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "other"
+   ],
+   "routes": {
+    "memory": "indirect"
+   }
+  },
+  {
+   "id": "opensuperbot",
+   "name": "OpenSuperBot",
+   "what": {
+    "en": "Self-hosted system of named AI bots (formerly OpenGrokBot), each with ongoing chats, its own browser and files, and repeatable routines.",
+    "zh": "自托管的命名 AI 机器人系统（原名 OpenGrokBot），每个都有持续的聊天、自己的浏览器和文件及可重复的例行任务。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop"
+   ],
+   "routes": {
+    "webhook": true
+   }
+  },
+  {
+   "id": "openteam",
+   "name": "OpenTeam",
+   "what": {
+    "en": "Self-hosted (Docker) set of persistent bots with chat, memory and their own Linux computer, with desktop and iPhone clients.",
+    "zh": "自托管（Docker）的一组持久机器人，具备聊天、记忆和各自的 Linux 电脑，配有桌面和 iPhone 客户端。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "GPL-3.0",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile",
+    "imessage"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "openwork",
+   "name": "OpenWork",
+   "what": {
+    "en": "Free MIT desktop app (built on OpenCode) where AI agents work in folders you authorize, with an optional self-hosted server and cloud.",
+    "zh": "免费的 MIT 许可桌面应用（基于 OpenCode），AI 智能体在你授权的文件夹中工作，另有可选的自托管服务器和云端。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT (ee/ directory source-available)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "slack"
+   ],
+   "routes": {
+    "memory": "direct",
+    "source": "http"
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "https://api.openworklabs.com/mcp/agent",
+      "oauth": true
+     },
+     "basis": "docs"
+    }
+   ]
+  },
+  {
+   "id": "orbits",
+   "name": "Orbits",
+   "what": {
+    "en": "Closed household-organizer app from Nemus AI with shared calendars, lists and chores plus an assistant called Bit reachable in-app and by text.",
+    "zh": "Nemus AI 的闭源家庭事务管理应用，含共享日历、清单和家务，以及可在应用内和通过短信联系的助手 Bit。"
+   },
+   "kind": "mobile-app",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "mobile",
+    "sms"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "orca-bots",
+   "name": "Orca Bots",
+   "what": {
+    "en": "Named, long-lived bots inside Orca, Stably AI's open-source agent development environment, running on your own computer or a paired server.",
+    "zh": "Stably AI 的开源智能体开发环境 Orca 中的命名长期机器人，运行在你自己的电脑或配对的服务器上。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile",
+    "slack",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "orionspace",
+   "name": "OrionSpace",
+   "what": {
+    "en": "Planned hosted personal AI assistant (Orion) with a workspace per user and Apple apps; currently email signup only.",
+    "zh": "计划中的托管个人 AI 助手（Orion），每位用户有一个工作空间并配有 Apple 应用，目前仅开放邮箱登记。"
+   },
+   "kind": "cloud-service",
+   "status": "waitlist",
+   "license": "unknown",
+   "open": false,
+   "channels": [
+    "desktop",
+    "mobile",
+    "voice"
+   ],
+   "routes": {},
+   "why_none": "waitlist",
+   "note": {
+    "en": "It is now open source and can be self-hosted. It has a webhook, but that needs an OrionSpace account and its documentation does not show the call, so it is not counted as a route yet.",
+    "zh": "它现在开源了，可以自己部署。它有 webhook，但要 OrionSpace 账号，文档也没写怎么调用，所以暂时不算一种接法。"
+   }
+  },
+  {
+   "id": "orkas",
+   "name": "Orkas",
+   "what": {
+    "en": "Local desktop app where a Commander agent plans work and assigns it to specialist agents, external coding CLIs or short-lived workers.",
+    "zh": "本地桌面应用，由 Commander 智能体规划工作，并分配给专职智能体、外部编程 CLI 或临时工作进程。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "desktop"
+   ],
+   "routes": {
+    "memory": "indirect"
+   }
+  },
+  {
+   "id": "otto",
+   "name": "Otto",
+   "what": {
+    "en": "Free open-source Mac app for running agents such as Claude Code and Codex together in one workspace.",
+    "zh": "免费开源的 Mac 应用，用于在同一个工作空间中一起运行 Claude Code、Codex 等智能体。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "desktop",
+    "voice",
+    "telegram",
+    "imessage",
+    "email"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "source": "stdio",
+    "webhook": true,
+    "email": true
+   }
+  },
+  {
+   "id": "overseer",
+   "name": "Overseer",
+   "what": {
+    "en": "AGPL desktop and mobile supervisor that runs coding-agent CLIs side by side locally or over SSH, each in its own worktree and terminal.",
+    "zh": "采用 AGPL 许可的桌面和手机监管工具，在本地或通过 SSH 并排运行编程智能体 CLI，各有自己的 worktree 和终端。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "AGPL-3.0",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "source": "stdio",
+    "http": true
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "command": [
+       "overseer",
+       "mcp"
+      ]
+     },
+     "basis": "docs"
+    }
+   ],
+   "note": {
+    "en": "Its HTTP interface (Team mode) starts work but returns no answer.",
+    "zh": "它的 HTTP 接口（Team 模式）只能派活，不返回回答。"
+   }
+  },
+  {
+   "id": "pally",
+   "name": "Pally",
+   "what": {
+    "en": "Free closed cloud assistant you text over iMessage, RCS, WhatsApp or Telegram, with an optional paired Mac for local work.",
+    "zh": "免费的闭源云端助手，可通过 iMessage、RCS、WhatsApp 或 Telegram 发消息使用，并可选配对一台 Mac 处理本地工作。"
+   },
+   "kind": "messaging-only",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "voice",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "imessage",
+    "email",
+    "sms",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "source": "http",
+    "email": true
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "https://api.app.pally.com/mcp",
+      "oauth": true
+     },
+     "basis": "docs",
+     "setup": {
+      "en": "After the sign-in its page shows a short code. Send that code in your own Pally chat within ten minutes to finish.",
+      "zh": "登录后它的页面会给一个短码，十分钟内把这个码发到你自己的 Pally 聊天里才算完成。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "paperclip",
+   "name": "Paperclip",
+   "what": {
+    "en": "Open-source browser workspace for managing a team (company) of AI agents with issues, approvals and costs.",
+    "zh": "开源的浏览器工作空间，用于管理由 AI 智能体组成的团队（公司），含议题、审批和成本。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "slack"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "source": "http",
+    "http": true
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "{HOST}/mcp/paperclip",
+      "oauth": true
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "HOST",
+       "label": {
+        "en": "Address of your own installation",
+        "zh": "你自己那套的地址"
+       },
+       "placeholder": "https://my-host.example",
+       "hint": {
+        "en": "Starts with https:// (or http://127.0.0.1:port on this computer). No slash at the end.",
+        "zh": "以 https:// 开头（本机可以是 http://127.0.0.1:端口），结尾不要带斜杠。"
+       }
+      }
+     ],
+     "setup": {
+      "en": "Your Paperclip needs user accounts and a public address (PAPERCLIP_PUBLIC_URL) for the sign-in to work.",
+      "zh": "你的 Paperclip 要开了用户账号、配了公开地址（PAPERCLIP_PUBLIC_URL），登录才走得通。"
+     }
+    }
+   ],
+   "note": {
+    "en": "Its HTTP interface creates tasks; its documentation shows no call that returns the agent’s answer.",
+    "zh": "它的 HTTP 接口是建任务用的，文档里没有能拿回智能体回答的调用。"
+   }
+  },
+  {
+   "id": "persona",
+   "name": "Persona",
+   "what": {
+    "en": "Closed hosted personal assistant from Iris Assistant (now sold as Agent) that texts, phones businesses and pairs with an optional wristband.",
+    "zh": "Iris Assistant 的闭源托管个人助手（现以 Agent 之名销售），可发短信、给商家打电话，并可搭配可选的腕带。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "mobile",
+    "voice",
+    "whatsapp",
+    "imessage",
+    "sms",
+    "other"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "pickle",
+   "name": "Pickle",
+   "what": {
+    "en": "Closed-source mobile AI agent from Pickle, Inc. that uses websites, phones businesses and coordinates plans with friends' Pickles.",
+    "zh": "由 Pickle, Inc. 开发的闭源手机 AI 智能体，可使用网站、给商家打电话，并与朋友的 Pickle 协调计划。"
+   },
+   "kind": "mobile-app",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "mobile",
+    "voice"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "pockobots",
+   "name": "PockoBots",
+   "what": {
+    "en": "Android app (APK on GitHub) that runs an agent environment and coding-agent CLIs on the phone itself.",
+    "zh": "Android 应用（APK 发布在 GitHub），在手机本机上运行智能体环境和编程智能体 CLI。"
+   },
+   "kind": "mobile-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "mobile"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "webhook": true
+   }
+  },
+  {
+   "id": "pots-pi-durable-bot",
+   "name": "Pots · pi-durable-bot",
+   "what": {
+    "en": "Self-hosted command-line gateway, built on Pi, for a persistent AI coworker that lives in team chat channels and survives interruptions.",
+    "zh": "基于 Pi 构建的自托管命令行网关，提供驻留在团队聊天频道中、中断后仍能继续的持久 AI 同事。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT AND MPL-2.0",
+   "open": true,
+   "channels": [
+    "telegram",
+    "slack",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "puffle",
+   "name": "Puffle",
+   "what": {
+    "en": "Closed hosted AI teammate shared by a team through a web app, desktop app, Slack or email.",
+    "zh": "闭源托管的 AI 队友，供团队通过 Web 应用、桌面应用、Slack 或邮件共用。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "slack",
+    "email"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true,
+    "email": true
+   }
+  },
+  {
+   "id": "qwenpaw",
+   "name": "QwenPaw",
+   "what": {
+    "en": "Self-hosted open-source assistant (AgentScope) reached via web console, terminal, beta desktop app and many chat channels, using the model you connect.",
+    "zh": "自托管的开源助手（AgentScope），可通过 Web 控制台、终端、测试版桌面应用和多种聊天渠道使用，采用你接入的模型。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "voice",
+    "telegram",
+    "slack",
+    "imessage",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "maybe",
+    "http": true
+   },
+   "recipes": [
+    {
+     "route": "http",
+     "config": {
+      "url": "http://localhost:8088/api/console/chat",
+      "headers": {
+       "X-Agent-Id": "default"
+      },
+      "bodyTemplate": "{\"input\": [{\"role\": \"user\", \"content\": [{\"type\": \"text\", \"text\": \"{prompt}\"}]}], \"session_id\": \"homenode\", \"user_id\": \"owner\", \"channel\": \"console\"}",
+      "replyPath": "output[role=assistant].last.content[type=text].text",
+      "streamTake": "last"
+     },
+     "basis": "docs",
+     "setup": {
+      "en": "Start it with \"qwenpaw app\". For another agent than the default one, change X-Agent-Id under \"extra headers\".",
+      "zh": "先用 qwenpaw app 启动它。要找默认以外的智能体，在“额外的请求头”里改 X-Agent-Id。"
+     },
+     "gaps": {
+      "en": "The answer comes as a stream of events, and its documentation describes them only in words. The reply field here follows that description and assumes every event repeats the whole answer so far; if the answer comes out cut or doubled, change the last two settings under \"more settings\".",
+      "zh": "回答是一串事件流，文档只用文字描述了事件的样子。这里的“回答字段”是照那段描述写的，并假设每个事件都带着到目前为止的完整回答；如果回答被截断或重复了，在“更多设置”里改最后两项。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rakazo",
+   "name": "Rakazo",
+   "what": {
+    "en": "Open-source platform for persistent AI coworkers, each with its own instructions, memory, connected apps, routines and computer.",
+    "zh": "开源平台，提供持久的 AI 同事，每个都有自己的指令、记忆、已连接的应用、例行任务和电脑。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "reason-agent",
+   "name": "Reason Agent",
+   "what": {
+    "en": "Managed cloud coding agent from Reason Machines that takes GitHub repository tasks and opens pull requests.",
+    "zh": "Reason Machines 的托管式云端编程智能体，接收 GitHub 仓库任务并发起 pull request。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "slack",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "source": "http",
+    "http": true,
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "http",
+     "config": {
+      "url": "https://api.reason.bot/v3/organizations/{ORG_ID}/sessions",
+      "bodyTemplate": "{\"prompt\": \"{prompt}\"}",
+      "idPath": "session_id",
+      "statusUrl": "/v3/organizations/{ORG_ID}/sessions/{id}",
+      "statusPath": "status",
+      "doneValues": "exit",
+      "failedValues": "error",
+      "replyPath": "result_summary"
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "ORG_ID",
+       "label": {
+        "en": "Id or short name of your organization",
+        "zh": "你的组织的编号或短名"
+       }
+      }
+     ],
+     "key": {
+      "en": "An API key from Settings, API, with the \"run\" and \"sessions:read\" scopes.",
+      "zh": "在设置 → API 里创建的 key，要有 run 和 sessions:read 两项权限。"
+     }
+    },
+    {
+     "route": "source",
+     "config": {
+      "url": "https://mcp.reason.bot/mcp",
+      "oauth": true
+     },
+     "basis": "docs",
+     "key": {
+      "en": "Sign in on its website, or paste a Reason API key instead.",
+      "zh": "在它的网站上登录，或者改成粘贴 Reason 的 API key。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rerun",
+   "name": "Rerun",
+   "what": {
+    "en": "Platform for building a team of named AI coworkers that work in your connected apps on schedules, webhooks or messages.",
+    "zh": "用于组建命名 AI 同事团队的平台，它们按日程、webhook 或消息在你已连接的应用中工作。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "AGPL-3.0 (ee/ folders commercial)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "whatsapp",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "http": true,
+    "webhook": true,
+    "source": "http"
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "https://app.rerun.build/api/mcp/account"
+     },
+     "basis": "docs",
+     "key": {
+      "en": "An API key a workspace admin creates under Settings, API & MCP. New keys are read-only by default.",
+      "zh": "工作区管理员在设置 → API & MCP 里创建的 key，新 key 默认只读。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "what": {
+    "en": "Open-source agent workspace that turns successful tasks into reusable actions or apps, self-hosted with Docker or via Rome Cloud.",
+    "zh": "开源的智能体工作空间，把成功完成的任务变成可复用的操作或应用，可用 Docker 自托管或使用 Rome Cloud。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "telegram",
+    "whatsapp",
+    "discord"
+   ],
+   "routes": {},
+   "why_none": "undocumented",
+   "note": {
+    "en": "A webhook exists only through a custom Rome App that you build and open up yourself; not counted as a route.",
+    "zh": "只有自己做一个 Rome App 并主动放开，才有 webhook 可用；不算一种接法。"
+   }
+  },
+  {
+   "id": "rowboat",
+   "name": "Rowboat",
+   "what": {
+    "en": "Open-source local AI coworker (desktop app) paired with shared Spaces where people and agents work on feeds, files and messages.",
+    "zh": "开源的本地 AI 同事（桌面应用），搭配共享 Spaces，人和智能体在其中处理信息流、文件和消息。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct",
+    "source": "http",
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "{HOST}/mcp"
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "HOST",
+       "label": {
+        "en": "Address of your Harbor organization",
+        "zh": "你的 Harbor 组织的地址"
+       },
+       "placeholder": "https://my-harbor.example"
+      }
+     ],
+     "key": {
+      "en": "An agent key (it starts with rbk_), shown once when you create the agent in the Harbor app.",
+      "zh": "智能体 key（rbk_ 开头），在 Harbor 里创建智能体时只显示一次。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ryu",
+   "name": "Ryu",
+   "what": {
+    "en": "Integration and deployment layer for agents, models, tools and workflows, with a self-hostable Core and Gateway plus desktop, web, CLI and mobile surfaces.",
+    "zh": "面向智能体、模型、工具和工作流的集成与部署层，含可自托管的 Core 和 Gateway，以及桌面、Web、CLI 和手机端。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "mixed: Apache-2.0 (Core, CLI), AGPL-3.0 (Gateway), commercial source-available (Desktop)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "telegram",
+    "slack",
+    "imessage",
+    "discord"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "http": true,
+    "webhook": true,
+    "openai": true
+   },
+   "recipes": [
+    {
+     "route": "http",
+     "config": {
+      "url": "http://localhost:7980/api/channels/run",
+      "bodyTemplate": "{\"conversation_id\": \"{CONVERSATION}\", \"text\": \"{prompt}\", \"agent_id\": \"{AGENT_ID}\"}",
+      "replyPath": "reply"
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "CONVERSATION",
+       "label": {
+        "en": "A name for this conversation",
+        "zh": "给这段对话起个名字"
+       },
+       "placeholder": "homenode",
+       "hint": {
+        "en": "Any fixed word; Ryu keeps one conversation per name.",
+        "zh": "随便一个固定的词；Ryu 按这个名字记一段对话。"
+       }
+      },
+      {
+       "key": "AGENT_ID",
+       "label": {
+        "en": "Id of the agent",
+        "zh": "智能体的编号"
+       },
+       "placeholder": "ryu"
+      }
+     ],
+     "key": {
+      "en": "The node token (RYU_TOKEN, or the token Core writes to secrets/node-auth.token).",
+      "zh": "节点令牌（RYU_TOKEN，或 Core 写在 secrets/node-auth.token 里的那个）。"
+     },
+     "gaps": {
+      "en": "The reference page for this call does not state how to authenticate; the integration guide uses the node token as a bearer.",
+      "zh": "这个调用的参考页没写怎么认证；集成指南里是把节点令牌当 Bearer 用。"
+     }
+    },
+    {
+     "route": "openai",
+     "config": {
+      "baseUrl": "http://127.0.0.1:7981/v1",
+      "model": ""
+     },
+     "basis": "docs",
+     "key": {
+      "en": "A Gateway key (Desktop: Settings, Gateway, API & traffic).",
+      "zh": "Gateway 的 key（桌面版：设置 → Gateway → API & traffic）。"
+     },
+     "setup": {
+      "en": "This is Ryu Gateway, its model router, not a chat with a Ryu agent.",
+      "zh": "这是 Ryu Gateway，它的模型路由，不是和某个 Ryu 智能体对话。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seira",
+   "name": "Seira",
+   "what": {
+    "en": "Apache-2.0 desktop and Android app that runs 30+ AI engines (Claude Code, Codex, Grok and others) as a team of named bots.",
+    "zh": "采用 Apache-2.0 许可的桌面和 Android 应用，把 30 多种 AI 引擎（Claude Code、Codex、Grok 等）作为一队命名机器人运行。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "source": "stdio",
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "command": [
+       "seira",
+       "mcp"
+      ],
+      "token_env": "SEIRA_TOKEN"
+     },
+     "basis": "docs",
+     "setup": {
+      "en": "The Seira app must be running. Read-only tools need no token.",
+      "zh": "Seira 应用要开着。只读的工具不需要令牌。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sidemates",
+   "name": "Sidemates",
+   "what": {
+    "en": "MIT-licensed Mac app running named, persistent teammates that work through Mac applications and signed-in sessions.",
+    "zh": "采用 MIT 许可的 Mac 应用，运行命名的持久队友，它们通过 Mac 应用程序和已登录的会话工作。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "voice"
+   ],
+   "routes": {
+    "memory": "indirect"
+   }
+  },
+  {
+   "id": "strawberry-browser",
+   "name": "Strawberry Browser",
+   "what": {
+    "en": "Proprietary desktop browser for macOS and Windows with built-in AI assistants called companions.",
+    "zh": "适用于 macOS 和 Windows 的专有桌面浏览器，内置名为 companions 的 AI 助手。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "desktop"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "sumus",
+   "name": "Sumus",
+   "what": {
+    "en": "Hosted group-chat app where people and AI teammates (each on a model you pick) work in the same conversation.",
+    "zh": "托管的群聊应用，人和 AI 队友（各自使用你选择的模型）在同一对话中工作。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "indirect"
+   }
+  },
+  {
+   "id": "suparagent",
+   "name": "Suparagent",
+   "what": {
+    "en": "Open-source workspace (formerly Open Duet) combining bots, notes, routines and approvals on top of an agent engine you supply.",
+    "zh": "开源工作空间（原名 Open Duet），在你自备的智能体引擎之上整合机器人、笔记、例行任务和审批。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "telegram"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes",
+    "webhook": true
+   }
+  },
+  {
+   "id": "superbot",
+   "name": "SuperBot",
+   "what": {
+    "en": "Early self-hosted web workspace that puts a team of named bots on top of Claude Code, Codex or Pi.",
+    "zh": "早期阶段的自托管 Web 工作空间，在 Claude Code、Codex 或 Pi 之上搭建一队命名机器人。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "in-development",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "http": true
+   },
+   "note": {
+    "en": "It has an HTTP interface, but its public pages do not fully describe the call that sends a message and returns the answer. Fill in the form from its API reference.",
+    "zh": "它有 HTTP 接口，但公开页面没把“发一条消息、拿回回答”这个调用写全。要对着它的接口文档自己填表。"
+   }
+  },
+  {
+   "id": "szn",
+   "name": "szn",
+   "what": {
+    "en": "Hosted errand assistant you text, which contacts businesses for you by phone, email and SMS.",
+    "zh": "托管的跑腿助手，通过短信使用，替你用电话、邮件和 SMS 联系商家。"
+   },
+   "kind": "cloud-service",
+   "status": "waitlist",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "imessage",
+    "email",
+    "sms"
+   ],
+   "routes": {
+    "email": true
+   }
+  },
+  {
+   "id": "talgent-workbench",
+   "name": "Talgent Workbench",
+   "what": {
+    "en": "Self-hosted managed-agent platform that runs Claude Code in isolated Kubernetes VMs or on your own computer.",
+    "zh": "自托管的受管智能体平台，在隔离的 Kubernetes 虚拟机或你自己的电脑上运行 Claude Code。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop"
+   ],
+   "routes": {
+    "memory": "direct"
+   },
+   "note": {
+    "en": "Its public interface is an RPC contract with a two-step token exchange, which the plain HTTP route here cannot speak.",
+    "zh": "它的公开接口是 RPC 合同，还要两步换令牌，这里的普通 HTTP 接法说不了。"
+   }
+  },
+  {
+   "id": "tamekoshi",
+   "name": "Tamekoshi",
+   "what": {
+    "en": "Free beta desktop AI companion for Windows and Linux with chat, voice calls, meeting transcription and coding-agent monitoring.",
+    "zh": "免费的测试版桌面 AI 伴侣，适用于 Windows 和 Linux，具备聊天、语音通话、会议转录和编程智能体监控。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "desktop",
+    "voice",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "imessage",
+    "email",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true,
+    "email": true
+   }
+  },
+  {
+   "id": "tasklet",
+   "name": "Tasklet",
+   "what": {
+    "en": "Hosted service from Shortwave for building cloud-run AI agents that handle ongoing business work.",
+    "zh": "Shortwave 的托管服务，用于构建在云端运行、处理持续性业务工作的 AI 智能体。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "telegram",
+    "slack",
+    "imessage",
+    "email",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct",
+    "source": "http",
+    "webhook": true,
+    "email": true
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "https://api.tasklet.ai/mcp",
+      "oauth": true
+     },
+     "basis": "docs"
+    }
+   ]
+  },
+  {
+   "id": "teamily-ai",
+   "name": "Teamily AI",
+   "what": {
+    "en": "Hosted messenger where people and AI agents share direct and group chats.",
+    "zh": "托管的即时通讯应用，人和 AI 智能体共用私聊和群聊。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "email"
+   ],
+   "routes": {
+    "email": true
+   }
+  },
+  {
+   "id": "tecadrisebot",
+   "name": "TecAdRiseBot",
+   "what": {
+    "en": "Configurable Windows desktop workspace where each agent has its own workspace, model, instructions and schedule.",
+    "zh": "可配置的 Windows 桌面工作空间，每个智能体有自己的工作区、模型、指令和日程。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "desktop"
+   ],
+   "routes": {
+    "memory": "direct",
+    "http": true,
+    "source": "http"
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "http://127.0.0.1:8787/mcp"
+     },
+     "basis": "docs",
+     "key": {
+      "en": "The external admin token from Settings, MCP, Control Plane MCP.",
+      "zh": "在设置 → MCP → Control Plane MCP 里生成的外部管理令牌。"
+     }
+    }
+   ],
+   "note": {
+    "en": "It has an HTTP interface, but its public pages do not fully describe the call that sends a message and returns the answer. Fill in the form from its API reference.",
+    "zh": "它有 HTTP 接口，但公开页面没把“发一条消息、拿回回答”这个调用写全。要对着它的接口文档自己填表。"
+   }
+  },
+  {
+   "id": "threebot",
+   "name": "Threebot",
+   "what": {
+    "en": "Self-hosted personal-bot layer over T3 Code that gives a T3 thread its own memory and a phone-friendly PWA.",
+    "zh": "基于 T3 Code 的自托管个人机器人层，让一个 T3 线程拥有自己的记忆和适合手机使用的 PWA。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes",
+    "webhook": true
+   }
+  },
+  {
+   "id": "timon",
+   "name": "Timon",
+   "what": {
+    "en": "Open-source desktop app and background service that turns your coding CLIs into an orchestrated team working in separate Git worktrees.",
+    "zh": "开源的桌面应用和后台服务，把你的编程 CLI 变成一支受编排的团队，在各自独立的 Git worktree 中工作。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "AGPL-3.0-only (SDK and examples MIT)",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "voice",
+    "telegram"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes",
+    "command": true,
+    "webhook": true
+   },
+   "note": {
+    "en": "Its command starts a mission and returns an id; a second command waits for the answer. The one-shot command route here only fits if you wrap the two in a script of your own.",
+    "zh": "它的命令是先发起一个任务、返回编号，再用第二条命令等回答。这里的一次性命令接法，只有你自己把两步包成一个脚本才合适。"
+   }
+  },
+  {
+   "id": "tob",
+   "name": "Tob",
+   "what": {
+    "en": "Desktop and browser app for running personal AI bots with chats and files kept on your own computer or rented server.",
+    "zh": "桌面和浏览器应用，用于运行个人 AI 机器人，聊天和文件保存在你自己的电脑或租用的服务器上。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "tobs",
+   "name": "Tobs",
+   "what": {
+    "en": "Open-source plugin (formerly DeepSeekBot) that builds persistent bot identities on DeepSeek Harness with Git-backed memory and group chats.",
+    "zh": "开源插件（原名 DeepSeekBot），在 DeepSeek Harness 上构建持久的机器人身份，带基于 Git 的记忆和群聊。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "slack",
+    "discord",
+    "other"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "today-ai",
+   "name": "Today AI",
+   "what": {
+    "en": "Memory-centred personal assistant app that sends daily briefs and acts in connected apps after you confirm.",
+    "zh": "以记忆为核心的个人助手应用，发送每日简报，并在你确认后在已连接的应用中执行操作。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "other"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "tomo",
+   "name": "Tomo",
+   "what": {
+    "en": "Personal AI you text for goals, reminders and check-ins, with an iPhone/iPad app and group chat support.",
+    "zh": "通过短信使用的个人 AI，用于目标、提醒和定期跟进，配有 iPhone/iPad 应用并支持群聊。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "mobile",
+    "imessage",
+    "sms"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "touri",
+   "name": "Touri",
+   "what": {
+    "en": "Free open-source desktop app that runs Codex, Claude Code or OpenCode as persistent bots with memory, routines and approvals.",
+    "zh": "免费开源桌面应用，把 Codex、Claude Code 或 OpenCode 作为带记忆、例行任务和审批的持久机器人运行。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "telegram"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "town",
+   "name": "Town",
+   "what": {
+    "en": "Hosted work assistant that gives each user a 'Townie' with its own email address for email, calendar and routine tasks.",
+    "zh": "托管工作助手，为每位用户提供一个有自己邮箱地址的 Townie，处理邮件、日历和日常事务。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "telegram",
+    "slack",
+    "whatsapp",
+    "email",
+    "sms"
+   ],
+   "routes": {
+    "memory": "direct",
+    "email": true
+   }
+  },
+  {
+   "id": "tucano",
+   "name": "Tucano",
+   "what": {
+    "en": "Brazilian open-source team workspace that runs coding-agent engines as named agents in shared channels with memory, tools and routines.",
+    "zh": "巴西的开源团队工作空间，把编程智能体引擎作为命名智能体运行在共享频道中，带记忆、工具和例行任务。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile",
+    "telegram"
+   ],
+   "routes": {
+    "memory": "direct",
+    "webhook": true
+   }
+  },
+  {
+   "id": "turnstone",
+   "name": "Turnstone",
+   "what": {
+    "en": "Mac desktop AI workspace that connects AI teammates to subscriptions you already have, with a shared context layer called Brain.",
+    "zh": "Mac 桌面 AI 工作空间，把 AI 队友接入你已有的订阅，并有名为 Brain 的共享上下文层。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "unknown",
+   "open": false,
+   "channels": [
+    "desktop",
+    "mobile",
+    "voice"
+   ],
+   "routes": {
+    "webhook": true
+   }
+  },
+  {
+   "id": "up-computer-bots",
+   "name": "Up.computer Bots",
+   "what": {
+    "en": "Free desktop app (a T3 Code fork) for running existing coding agents, with background workers and persistent personal bots.",
+    "zh": "免费桌面应用（T3 Code 的分支），用于运行现有的编程智能体，带后台工作进程和持久的个人机器人。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "acp": "yes",
+    "source": "http",
+    "webhook": true
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "{MCP_URL}",
+      "oauth": true
+     },
+     "basis": "docs",
+     "params": [
+      {
+       "key": "MCP_URL",
+       "label": {
+        "en": "The MCP address of your environment",
+        "zh": "你那个环境的 MCP 地址"
+       },
+       "hint": {
+        "en": "Copy it under Settings, Environments, in the menu of a saved environment (\"Copy MCP URL\").",
+        "zh": "在设置 → Environments 里，某个已保存环境的菜单里点 Copy MCP URL。"
+       }
+      }
+     ],
+     "setup": {
+      "en": "The first connection opens its sign-in page, where you choose how much it may do.",
+      "zh": "第一次连接会打开它的登录页，由你选它能做到哪一步。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "utsuwa",
+   "name": "Utsuwa",
+   "what": {
+    "en": "Customizable AI companion with a 3D avatar, voice and editable long-term memory.",
+    "zh": "可定制的 AI 伴侣，带 3D 形象、语音和可编辑的长期记忆。"
+   },
+   "kind": "self-hosted-open-source",
+   "status": "active",
+   "license": "AGPL-3.0-or-later",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "voice"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "vooy",
+   "name": "Vooy",
+   "what": {
+    "en": "Hosted AI agent from Vooy Korea that remembers preferences, joins group chats and can book, order or call for you.",
+    "zh": "由 Vooy Korea 推出的托管 AI 智能体，会记住偏好、加入群聊，并可替你预订、下单或打电话。"
+   },
+   "kind": "mobile-app",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "mobile",
+    "voice"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "vory",
+   "name": "Vory",
+   "what": {
+    "en": "Native Apple client (iPhone, iPad, Mac, Watch) for a self-hosted Hermes Agent gateway.",
+    "zh": "原生 Apple 客户端（iPhone、iPad、Mac、Watch），用于连接自托管的 Hermes Agent 网关。"
+   },
+   "kind": "mobile-app",
+   "status": "active",
+   "license": "MIT",
+   "open": true,
+   "channels": [
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "via": "hermes-agent"
+   }
+  },
+  {
+   "id": "wajo-fo",
+   "name": "Wajo · Fo",
+   "what": {
+    "en": "Hosted personal assistant that finishes errands by calling businesses, emailing, joining group chats and paying with a managed card.",
+    "zh": "托管个人助手，通过给商家打电话、发邮件、加入群聊和用受管理的卡付款来办完杂事。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "mobile",
+    "voice",
+    "telegram",
+    "slack",
+    "imessage",
+    "email",
+    "sms"
+   ],
+   "routes": {
+    "source": "http",
+    "email": true
+   },
+   "recipes": [
+    {
+     "route": "source",
+     "config": {
+      "url": "https://mcp.api.wajo.ai/fo",
+      "oauth": true
+     },
+     "basis": "docs"
+    }
+   ]
+  },
+  {
+   "id": "wink",
+   "name": "Wink",
+   "what": {
+    "en": "Windows desktop workspace that coordinates coding-agent CLIs and worker terminals through persistent bots, with phone access.",
+    "zh": "Windows 桌面工作空间，通过持久机器人协调编程智能体 CLI 和工作终端，并支持手机访问。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "web",
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "indirect",
+    "webhook": true
+   }
+  },
+  {
+   "id": "yoji",
+   "name": "yoji",
+   "what": {
+    "en": "Free open-source desktop app from Firecrawl combining tasks, calendar, a Slack/Asana inbox, documents and chats with Capy agents.",
+    "zh": "Firecrawl 的免费开源桌面应用，整合任务、日历、Slack/Asana 收件箱、文档以及与 Capy 智能体的聊天。"
+   },
+   "kind": "desktop-app",
+   "status": "active",
+   "license": "Apache-2.0",
+   "open": true,
+   "channels": [
+    "desktop"
+   ],
+   "routes": {
+    "memory": "direct"
+   }
+  },
+  {
+   "id": "you-com",
+   "name": "You.com",
+   "what": {
+    "en": "Cloud search, extraction, answer and research API platform with a model router and a hosted MCP server; consumer chat is closed to new users.",
+    "zh": "云端的搜索、提取、问答和研究 API 平台，带模型路由器和托管的 MCP 服务器，面向消费者的聊天已不接受新用户。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "mobile"
+   ],
+   "routes": {
+    "openai": true,
+    "source": "both"
+   },
+   "recipes": [
+    {
+     "route": "openai",
+     "config": {
+      "baseUrl": "https://api.you.com/v1",
+      "model": ""
+     },
+     "basis": "docs",
+     "key": {
+      "en": "A You.com API key from its platform page.",
+      "zh": "在 You.com 平台页创建的 API key。"
+     },
+     "setup": {
+      "en": "This reaches its model router, not a You.com agent. Leave the model empty to use the first one it lists.",
+      "zh": "这条接的是它的模型路由，不是某个 You.com 智能体。模型名留空就用它列出的第一个。"
+     }
+    },
+    {
+     "route": "source",
+     "config": {
+      "url": "https://api.you.com/mcp"
+     },
+     "basis": "docs",
+     "key": {
+      "en": "The same API key, or sign in on its website.",
+      "zh": "同一个 API key，或者在它的网站上登录。"
+     },
+     "label": {
+      "en": "At its address",
+      "zh": "用它的网址"
+     }
+    },
+    {
+     "route": "source",
+     "config": {
+      "command": [
+       "npx",
+       "@youdotcom-oss/mcp"
+      ],
+      "token_env": "YDC_API_KEY"
+     },
+     "basis": "docs",
+     "label": {
+      "en": "As a command on this computer",
+      "zh": "用本机命令"
+     }
+    }
+   ]
+  },
+  {
+   "id": "zapia",
+   "name": "Zapia",
+   "what": {
+    "en": "Closed-source personal AI assistant that connects to WhatsApp, Gmail, Outlook and Google Calendar to summarize, remind and act.",
+    "zh": "闭源个人 AI 助手，连接 WhatsApp、Gmail、Outlook 和 Google Calendar，用于总结、提醒和执行操作。"
+   },
+   "kind": "cloud-service",
+   "status": "active",
+   "license": "closed",
+   "open": false,
+   "channels": [
+    "web",
+    "mobile",
+    "whatsapp"
+   ],
+   "routes": {},
+   "why_none": "closed"
+  },
+  {
+   "id": "z-bot",
+   "name": "Zé Bot",
+   "what": {
+    "en": "Brazilian local-first desktop workspace (MeuZé) for organizing and running AI bots, with phone clients that connect to the desktop host.",
+    "zh": "巴西的本地优先桌面工作空间（MeuZé），用于组织和运行 AI 机器人，手机客户端连接到桌面主机。"
+   },
+   "kind": "desktop-app",
+   "status": "unknown",
+   "license": "unknown",
+   "open": false,
+   "channels": [
+    "desktop",
+    "mobile"
+   ],
+   "routes": {
+    "memory": "direct",
+    "acp": "yes"
+   },
+   "note": {
+    "en": "Its desktop app takes custom MCP servers and outside agents over ACP.",
+    "zh": "它的桌面应用可以加自定义 MCP 服务器，也可以通过 ACP 加外部智能体。"
+   }
+  }
+ ]
+}
